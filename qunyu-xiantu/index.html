@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>群玉仙途 · 以算入道的抽象代数修仙小游戏</title>
+  <meta name="description" content="《群玉仙途》是一款将抽象代数与修仙结合的浏览器卡牌解谜小游戏：在循环群、四元群、二面体群与有限域的五重境界里，打出灵印、证道破境、飞升成仙。">
+  <meta name="theme-color" content="#071615">
+  <meta property="og:title" content="群玉仙途 · 以算入道">
+  <meta property="og:description" content="五种代数结构，五重修仙境界。以算入道，见万物之结构。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="title.css">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body data-screen="title">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <div id="bg-layer" aria-hidden="true">
+    <div class="bg-sky"></div>
+    <div class="bg-aurora aurora-a"></div>
+    <div class="bg-aurora aurora-b"></div>
+    <div class="bg-moon"><span class="moon-texture"></span><span class="moon-halo"></span></div>
+    <div class="bg-orbits"><span class="bg-orbit o1"></span><span class="bg-orbit o2"></span><span class="bg-orbit o3"></span></div>
+    <canvas id="bg-canvas"></canvas>
+    <svg class="bg-mountains" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="mtFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1e4c49" stop-opacity=".82"/>
+          <stop offset="1" stop-color="#0b2324" stop-opacity=".98"/>
+        </linearGradient>
+        <linearGradient id="mtMid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#123a38" stop-opacity=".95"/>
+          <stop offset="1" stop-color="#061416" stop-opacity="1"/>
+        </linearGradient>
+        <linearGradient id="mtNear" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#071d1d"/>
+          <stop offset="1" stop-color="#030b0c"/>
+        </linearGradient>
+        <linearGradient id="mtMist" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#b7dfd2" stop-opacity="0"/>
+          <stop offset=".45" stop-color="#b7dfd2" stop-opacity=".2"/>
+          <stop offset="1" stop-color="#b7dfd2" stop-opacity="0"/>
+        </linearGradient>
+        <filter id="mtBlur" x="-20%" y="-40%" width="140%" height="180%">
+          <feGaussianBlur stdDeviation="16"/>
+        </filter>
+        <filter id="mtBlurSoft" x="-20%" y="-40%" width="140%" height="180%">
+          <feGaussianBlur stdDeviation="6"/>
+        </filter>
+      </defs>
+      <path class="mountain far" fill="url(#mtFar)" d="M0 365 C 60 333 118 307 168 273 C 204 249 229 220 264 235 C 298 249 318 286 357 282 C 405 277 433 219 476 190 C 502 173 524 197 543 229 C 568 271 598 301 641 295 C 680 289 716 242 759 220 C 793 203 817 237 845 274 C 879 319 917 322 956 303 C 1002 280 1028 236 1068 222 C 1103 210 1127 255 1158 283 C 1192 314 1231 322 1274 297 C 1314 274 1358 271 1398 292 C 1416 302 1428 317 1440 325 L1440 520 L0 520 Z"/>
+      <g class="mountain-far-ornament" opacity=".55">
+        <path d="M 630 293 Q 653 300 684 292 M 880 313 Q 915 324 941 312 M 1322 287 Q 1367 291 1412 319" fill="none" stroke="#d9cd9f" stroke-opacity=".22" stroke-width="1.4"/>
+      </g>
+      <g class="mist mist-band" filter="url(#mtBlur)">
+        <ellipse cx="340" cy="318" rx="350" ry="35" fill="url(#mtMist)"/>
+        <ellipse cx="1030" cy="300" rx="390" ry="30" fill="url(#mtMist)"/>
+      </g>
+      <path class="mountain mid" fill="url(#mtMid)" d="M0 429 C 68 411 118 374 164 346 C 202 323 221 293 250 309 C 281 326 300 368 336 373 C 379 380 415 318 454 300 C 478 289 494 309 512 340 C 538 383 572 413 615 407 C 661 401 704 350 749 337 C 781 327 808 358 835 394 C 867 434 906 436 946 409 C 992 378 1029 337 1075 340 C 1110 341 1134 381 1167 407 C 1206 437 1254 433 1292 400 C 1324 372 1365 368 1407 391 C 1420 398 1432 410 1440 416 L1440 520 L0 520 Z"/>
+      <g class="pagoda" transform="translate(1118 302)" fill="#061515" opacity=".78">
+        <rect x="-4" y="0" width="8" height="45" rx="1"/>
+        <path d="M -22 12 Q 0 2 22 12 L 15 17 L -15 17 Z"/>
+        <path d="M -16 22 Q 0 14 16 22 L 11 26 L -11 26 Z"/>
+        <path d="M -11 32 Q 0 26 11 32 L 7 35 L -7 35 Z"/>
+        <path d="M 0 -4 L 2 -13 L 0 -21 L -2 -13 Z"/>
+        <rect x="-1.5" y="18" width="3" height="4" fill="#e9c97d" opacity=".75"/>
+      </g>
+      <path class="mountain near" fill="url(#mtNear)" d="M0 481 C 80 452 152 440 224 448 C 292 456 344 482 410 470 C 478 457 534 430 590 438 C 648 447 688 478 748 477 C 812 476 862 442 920 437 C 980 431 1028 464 1088 476 C 1148 488 1200 466 1262 455 C 1328 444 1386 459 1440 473 L1440 520 L0 520 Z"/>
+      <g class="mist mist-front" filter="url(#mtBlurSoft)">
+        <ellipse cx="260" cy="480" rx="310" ry="20" fill="url(#mtMist)"/>
+        <ellipse cx="960" cy="478" rx="420" ry="22" fill="url(#mtMist)"/>
+        <ellipse cx="1280" cy="499" rx="280" ry="18" fill="url(#mtMist)"/>
+      </g>
+    </svg>
+    <div class="bg-vignette"></div>
+    <div class="bg-grain"></div>
+  </div>
+
+  <div id="app">
+    <section id="screen-title" class="screen title-screen" aria-labelledby="game-title">
+      <header class="site-head">
+        <div class="site-brand">
+          <span class="brand-seal" aria-hidden="true">群</span>
+          <span class="brand-text">群玉仙途<small>QUNYU</small></span>
+        </div>
+        <div class="site-tag">以算入道<span class="dot">·</span>抽象代数修仙录</div>
+      </header>
+
+      <main class="title-main">
+        <div class="title-copy">
+          <p class="eyebrow"><span>以算入道</span><i></i><span>抽象代数修仙录</span></p>
+          <h1 class="title-hanzi" id="game-title" aria-label="群玉仙途">
+            <span>群</span><span>玉</span><span>仙</span><span>途</span>
+          </h1>
+          <div class="title-subrow">
+            <span class="title-en">LATTICE OF ASCENSION</span>
+            <span class="title-rule"></span>
+            <span class="title-subhan">以算入道</span>
+          </div>
+          <p class="title-tagline">万物皆有其结构，结构之中，自有大道。</p>
+          <p class="title-lede">你偶得半卷《群玉真经》，其上不载吐纳口诀，只写着一行字：<q>群、环、域者，天地之骨架也。</q>为了看懂它，你踏上了群玉山的天阶。</p>
+          <div class="title-actions" id="titleActions"></div>
+          <div class="title-meta" id="titleMeta"></div>
+          <ul class="title-facts" aria-label="游戏特色">
+            <li>五重境界</li><li>五种代数结构</li><li>一局约 15 分钟</li><li>无需数学基础</li>
+          </ul>
+        </div>
+        <div class="title-art" id="titleArt" aria-hidden="true"></div>
+      </main>
+
+      <footer class="title-footer">
+        <span>群玉山 · 天阶自启</span>
+        <span class="footer-mid">群 · 环 · 域 —— 皆在脚下</span>
+        <span>开放源代码 · MIT</span>
+      </footer>
+    </section>
+
+    <section id="screen-game" class="screen game-screen hidden" aria-label="群玉山试炼">
+      <header class="topbar" id="gameTopbar"></header>
+      <main class="game-main" id="main-content">
+        <div class="hud-row" id="hudRow"></div>
+        <section class="arena" id="arena" aria-label="证道演算台"></section>
+        <section class="hand-zone" id="handZone" aria-label="灵印手牌"></section>
+      </main>
+    </section>
+
+    <section id="screen-ending" class="screen ending-screen hidden" aria-labelledby="ending-title">
+      <div class="ending-inner" id="endingContent"></div>
+    </section>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="fx-root" aria-hidden="true"></div>
+  <div id="toast-root" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">《群玉仙途》需要启用 JavaScript 才能推演。请在浏览器中允许 JavaScript 后刷新页面。</div>
+  </noscript>
+
+  <script src="structures.js" defer></script>
+  <script src="content.js" defer></script>
+  <script src="engine.js" defer></script>
+  <script src="visuals.js" defer></script>
+  <script src="audio.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
